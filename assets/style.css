@@ -41,9 +41,12 @@ ul{padding-left:1.2em}
 .entete{position:sticky;top:0;z-index:40;background:#ffffffeb;backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
 .entete.defile{border-color:var(--ligne)}
 .entete .conteneur{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
-.marque{text-decoration:none;color:var(--texte);display:flex;flex-direction:column;line-height:1.15}
+.marque{text-decoration:none;color:var(--texte);display:flex;align-items:center;gap:12px;line-height:1.15}
+.marque-logo{flex:none;width:46px;height:46px}
+.marque-texte{display:flex;flex-direction:column}
 .marque b{font-family:var(--titre);font-weight:500;font-size:22px}
-.marque span{font-size:13px;color:var(--doux)}
+.marque-texte span{font-size:13px;color:var(--doux)}
+@media (max-width:420px){.marque-logo{width:38px;height:38px}.marque b{font-size:20px}.marque-texte span{font-size:12px}}
 .menu-bouton{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--ligne);border-radius:999px;background:#fff;color:var(--texte);font:600 15px var(--corps);cursor:pointer}
 .menu-bouton svg{width:18px;height:18px}
 .nav{display:none}
@@ -188,6 +191,7 @@ span.a-completer{display:inline-block;margin:0}
 /* Page carte */
 .page-carte{min-height:100vh;min-height:100dvh;background:var(--surface);display:grid;place-items:center;padding:24px 16px}
 .carte-visite{background:#fff;border-radius:24px;max-width:420px;width:100%;padding:32px 26px;text-align:center;box-shadow:0 20px 50px #1e2b281f}
+.carte-logo{display:block;width:84px;height:84px;margin:0 auto 14px}
 .carte-visite h1{font-size:clamp(32px,9vw,40px);margin-bottom:6px}
 .carte-visite .role{color:var(--doux);margin:0 auto 22px}
 .carte-visite .actions{flex-direction:column}
