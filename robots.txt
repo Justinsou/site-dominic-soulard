@@ -1,0 +1,4 @@
+# Version de travail : ne pas indexer pour l'instant.
+# À remplacer à la vraie mise en ligne.
+User-agent: *
+Disallow: /
