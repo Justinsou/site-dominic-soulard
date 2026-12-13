@@ -1,4 +1,6 @@
 {
+  const calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   // Menu mobile
   const bouton = document.querySelector('.menu-bouton');
   const nav = document.getElementById('nav');
@@ -27,13 +29,12 @@
   const barre = document.querySelector('.barre-appel');
   const repere = document.querySelector('[data-appel-principal]');
   if (barre && repere && 'IntersectionObserver' in window) {
-    const observateur = new IntersectionObserver(([entree]) => {
+    const observateurAppel = new IntersectionObserver(([entree]) => {
       barre.classList.toggle('cachee', entree.isIntersecting);
       barre.setAttribute('aria-hidden', entree.isIntersecting ? 'true' : 'false');
     });
-    observateur.observe(repere);
+    observateurAppel.observe(repere);
   } else if (barre) {
-    // Pages sans bouton d'appel principal : la barre apparaît après le haut de page
     const surBarre = () => {
       const montrer = window.scrollY > 320;
       barre.classList.toggle('cachee', !montrer);
@@ -41,6 +42,53 @@
     };
     window.addEventListener('scroll', surBarre, { passive: true });
     surBarre();
+  }
+
+  // Ondes sur la photo de la goutte (animation 9)
+  const zoneOndes = document.querySelector('.ondes');
+  if (zoneOndes && !calme) {
+    const onde = (x, y) => {
+      const o = document.createElement('span');
+      o.className = 'onde';
+      o.style.left = x + 'px';
+      o.style.top = y + 'px';
+      zoneOndes.appendChild(o);
+      setTimeout(() => o.remove(), 2700);
+    };
+    zoneOndes.addEventListener('pointerdown', (e) => {
+      const r = zoneOndes.getBoundingClientRect();
+      onde(e.clientX - r.left, e.clientY - r.top);
+    });
+    // Une onde part de la goutte toutes les 2,4 s, seulement quand la photo est visible
+    let minuterie = null;
+    const lancer = () => { if (!minuterie) minuterie = setInterval(() => onde(zoneOndes.clientWidth * 0.5, zoneOndes.clientHeight * 0.47), 2400); };
+    const arreter = () => { clearInterval(minuterie); minuterie = null; };
+    if ('IntersectionObserver' in window) {
+      const observateurOndes = new IntersectionObserver(([entree]) => (entree.isIntersecting ? lancer() : arreter()));
+      observateurOndes.observe(zoneOndes);
+    } else {
+      lancer();
+    }
+  }
+
+  // Cartes en cascade à l'arrivée dans la section (effet 18)
+  const groupes = document.querySelectorAll('.tarifs, .etapes');
+  if (groupes.length && !calme && 'IntersectionObserver' in window) {
+    const observateurCascade = new IntersectionObserver((entrees) => {
+      entrees.forEach((entree) => {
+        if (entree.isIntersecting) {
+          entree.target.classList.add('vu');
+          observateurCascade.unobserve(entree.target);
+        }
+      });
+    }, { threshold: 0.2 });
+    groupes.forEach((g) => {
+      // On ne cache que ce qui est encore sous l'écran
+      if (g.getBoundingClientRect().top > window.innerHeight) {
+        g.classList.add('cascade-prete');
+        observateurCascade.observe(g);
+      }
+    });
   }
 
   // Année du pied de page

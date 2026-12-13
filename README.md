@@ -24,21 +24,34 @@ Puis ouvrir http://localhost:8000. (Ouvrir `index.html` directement fonctionne a
 
 Les adresses `/approche/`, `/contact/` et `/massage-a-domicile/` sont les mêmes que sur le site WordPress actuel, pour ne pas perdre le référencement Google.
 
-## Direction artistique : A, « Douceur claire »
+## Direction artistique : B, « Onde »
 
-| Rôle | Couleur |
-|---|---|
-| Fond | `#FFFFFF` |
-| Surface | `#EEF2EF` |
-| Texte | `#1E2B28` |
-| Boutons, liens | `#1F5C57` |
-| Accent pêche | `#E9CDBE` / `#F6E3D8` |
+L'eau qui reçoit une goutte : le toucher qui se propage, en surface puis en profondeur. Clin d'œil à l'image de goutte du site d'origine.
 
-Polices : Fraunces 500 (titres) et Figtree 400 à 700 (texte), via Google Fonts.
+| Rôle | Couleur | Contraste |
+|---|---|---|
+| Abysse (fonds profonds, texte sur clair) | `#0B2545` | 13,6:1 avec l'écume |
+| Marée (cartes sur fond profond) | `#13406B` | 9,4:1 avec l'écume |
+| Écume (bandes claires, texte sur profond) | `#EAF2F7` | |
+| Glacier (liens et détails sur profond) | `#9CC9E8` | 8,7:1 sur l'abysse |
+| Corail (boutons, texte abysse dessus) | `#FF7A59` | 6:1 |
 
-Animations : titre qui apparaît ligne par ligne, fond qui « respire » (zoom 1 → 1,08 en 15 s), cercle de respiration (cycle de 8 s), barre d'appel fixe sur téléphone. Tout s'arrête si l'appareil demande moins de mouvement.
+Polices : Boska 400 italique et 500 (titres) et General Sans 400 à 600 (texte), de Fontshare (gratuites, usage commercial). Elles sont hébergées dans `assets/fonts/`, sans appel à Google Fonts.
 
-Les deux autres directions (B « Ancrage », C « Carnet du corps ») sont sur la planche de DA ; il suffit de changer les variables en haut de `assets/style.css` et les polices.
+Effets retenus sur la planche d'inspirations :
+
+- **2, motif signature** : lignes d'ondes concentriques (`assets/onde.svg`) en marge des bandes profondes, derrière la carte de visite et sur la photo à venir.
+- **8, titre ligne par ligne** : chaque ligne monte de sous un cache, 0,9 s, 120 ms entre les lignes, une seule fois au chargement.
+- **9, ondes au toucher** : sur la photo de la goutte, une onde part du doigt ou du clic ; une onde part seule du centre toutes les 2,4 s tant que la photo est à l'écran.
+- **13, Ken Burns** : zoom lent de 1 à 1,08 en 15 s sur les photos d'en-tête.
+- **16, grain photo** : bruit fixe (SVG `feTurbulence`) à 22 % sur les bandes profondes.
+- **18, cascade** : les cartes de tarifs et les étapes arrivent une à une (100 ms d'écart) quand la section entre à l'écran.
+
+Si l'appareil demande moins de mouvement, rien ne bouge et tout est visible d'emblée. Sans JavaScript, tout est visible aussi.
+
+Logo : proposition 6, « Signature et horizon » : le nom en Boska italique (vectorisé dans `assets/logo.svg`), souligné d'une ligne d'eau qui finit sur un point corail. L'icône (`favicon.svg` et les PNG) garde le D et la ligne.
+
+Photos d'ambiance (Unsplash, licence libre) dans `assets/img/` : goutte (J7Y955o_8mM), eau profonde (Cj0tPzC5Uic), eau claire (f4BbfW1EFq0), massage du dos (a9pFSC8dTlo). À remplacer par une vraie photo de Dominic quand elle existe.
 
 ## Accessibilité
 
