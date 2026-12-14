@@ -107,19 +107,21 @@ ul{padding-left:1.2em}
 .hero-texte p{font-size:clamp(18px,2.2vw,21px)}
 .hero-photo{position:absolute;inset:0 0 0 36%;z-index:0;overflow:hidden}
 .hero-photo img{width:100%;height:100%;object-fit:cover;animation:kenburns 15s ease-in-out infinite alternate}
-.hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--abysse) 0%,#0b2545a6 28%,#0b254500 62%)}
+.hero-photo .eau{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero-photo.vivante img{visibility:hidden;animation:none}
+.hero-photo::after{pointer-events:none;content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--abysse) 0%,#0b2545a6 28%,#0b254500 62%)}
 @keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.08) translate(-1%,-1%)}}
-.ondes{position:absolute;inset:0;z-index:1;overflow:hidden;cursor:crosshair}
-.onde{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;border:1.5px solid #eaf2f7cc;animation:onde 2.6s cubic-bezier(.2,.6,.3,1) forwards;pointer-events:none}
-@keyframes onde{from{transform:scale(0);opacity:1}to{transform:scale(30);opacity:0}}
 .hero-titre .ligne{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
 .hero-titre .ligne>span{display:block}
 @media(min-width:480px){.hero-titre .ligne>span{white-space:nowrap}}
 .js .hero-titre .ligne>span{transform:translateY(110%);animation:monte .9s var(--ease) forwards}
 .js .hero-titre .ligne:nth-child(2)>span{animation-delay:.12s}
 .js .hero-titre .ligne:nth-child(3)>span{animation-delay:.24s}
+@media(min-width:821px){.eau-active .hero-indice{display:block}}
+.eau-active{cursor:crosshair}
+.eau-active a,.eau-active button{cursor:pointer}
 @keyframes monte{to{transform:none}}
-.hero-indice{position:absolute;right:max(20px,5vw);bottom:22px;z-index:3;font-size:14px;color:var(--doux-sombre);margin:0}
+.hero-indice{display:none;position:absolute;right:max(20px,5vw);bottom:22px;z-index:3;font-size:14px;color:var(--doux-sombre);margin:0}
 @media(max-width:820px){
   .hero .conteneur{min-height:0;padding-top:0}
   .hero-photo{position:relative;inset:auto;height:clamp(240px,58vw,420px);margin-bottom:-40px}
@@ -273,6 +275,5 @@ span.a-completer{display:inline-block;margin:0}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .js .hero-titre .ligne>span,.cascade-prete>*{transform:none;opacity:1}
-  .ondes{cursor:auto}
   .hero-indice{display:none}
 }
